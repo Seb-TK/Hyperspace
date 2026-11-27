@@ -25,10 +25,13 @@ public class PlayerShooting : MonoBehaviour
     private GameObject bulletVisualMesh;
     private int enemyDetectionRadius;
     private PlayerData playerData;
+    private PauseManager pauseManager;
+    private SoundManager soundManager;
     [SerializeField] private float lockOnRange;
     [SerializeField] private float lockOnRangeZ;
     [SerializeField] private bool hasToggleInput;
-    private PauseManager pauseManager;
+    [SerializeField] private SoundEffectScriptableObject shootSound;
+    
 
     void Start()
     {
@@ -37,6 +40,7 @@ public class PlayerShooting : MonoBehaviour
         playerData.addWeapon(shooter);
         playerData = GetComponent<PlayerData>();
         pauseManager = FindAnyObjectByType<PauseManager>();
+        soundManager = FindAnyObjectByType<SoundManager>();
     }
     void Update()
     {
@@ -117,6 +121,8 @@ public class PlayerShooting : MonoBehaviour
             float randomOffsetFloat = Random.Range(-bulletAccuracy, bulletAccuracy);
             Quaternion rotationOffset = Quaternion.Euler(0, 0, randomOffsetFloat);
             SpawnBullet(transform.position, transform.rotation * rotationOffset, bulletVisualMesh);
+            float defaultPitch = 1;
+            soundManager.PlaySound(shootSound, defaultPitch);
         }
     }
         

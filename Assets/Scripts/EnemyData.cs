@@ -12,12 +12,16 @@ public class EnemyData : MonoBehaviour
     private float hitAnimationEnd;
     private float xpDropped;
     private UpgradeManager upgradeManager;
+    private SoundManager soundManager;
     [SerializeField] private float invincibilityLength;
     [SerializeField] private float hitAnimationLength;
     [SerializeField] private GameObject offScreenArrow;
     [SerializeField] private GameObject explolion;
+    [SerializeField] private SoundEffectScriptableObject deathSound;
+    [SerializeField] private SoundEffectScriptableObject hitSound;
     void Start()
     {
+        soundManager = FindAnyObjectByType<SoundManager>();
         health = EnemyDataContainer.health;
         visualMesh = transform.GetChild(0).gameObject.GetComponent<EnemyVisualMesh>();
         xpDropped = EnemyDataContainer.xpDropped;
@@ -38,6 +42,9 @@ public class EnemyData : MonoBehaviour
 
     public void OnHit(float damage)
     {
+        float pitch = Random.Range(0.8f,1.2f);
+        soundManager.PlaySound(hitSound,pitch);
+
         if (Time.time > iFramesEnd)
         {
             iFramesEnd = Time.time + invincibilityLength;
@@ -64,6 +71,8 @@ public class EnemyData : MonoBehaviour
         upgradeManager.GainXp(xpDropped);
         AnimationManager animationManager = FindAnyObjectByType<AnimationManager>();
         animationManager.SpawnExplolion(transform.position);
+        float pitch = Random.Range(0.8f,1.2f);
+        soundManager.PlaySound(deathSound, pitch);
         Destroy(gameObject);
     }
     

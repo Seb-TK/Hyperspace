@@ -73,7 +73,7 @@ public class Card : MonoBehaviour
         int randomWeaponInt = Random.Range(0,playerData.weaponDataList.Count);
         cardData.weaponType = (PlayerData.WeaponType)randomWeaponInt;
 
-        rarityText.SetText("Mythical");
+        rarityText.SetText("Weapon");
         descriptionTextObj.SetText("Adds a " + cardData.weaponType + " weapon to your equipped weapons");
 
     }

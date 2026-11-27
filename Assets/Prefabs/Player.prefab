@@ -185,7 +185,7 @@ MonoBehaviour:
   lockOnRange: 0
   lockOnRangeZ: 0
   hasToggleInput: 0
-  hasLockOn: 0
+  shootSound: {fileID: 11400000, guid: 25578329914a84d69b93dd78906e2208, type: 2}
 --- !u!114 &-5840429703887043969
 MonoBehaviour:
   m_ObjectHideFlags: 0

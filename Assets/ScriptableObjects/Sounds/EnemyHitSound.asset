@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a25f33c8897df4730a24e56948006a30, type: 3}
+  m_Name: EnemyHitSound
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEffectScriptableObject
+  AudioClips:
+  - {fileID: 8300000, guid: 3992ef4e16c3f446f8a03736f1c21a1b, type: 3}
+  ChosenAudioClip: 0
+  VolumeMultipliers:
+  - 1
+  PitchMultipliers:
+  - 1
