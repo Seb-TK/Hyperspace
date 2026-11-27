@@ -79,15 +79,18 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("on trigger enter with obj: " + other);
         GameObject collider = other.gameObject;
         float distanceToCollider = transform.position.z - collider.transform.position.z;
         distanceToCollider = Mathf.Abs(distanceToCollider);
         if(distanceToCollider <= collisionDistance)
         {
+            Debug.Log("within Collision distance which is " + collisionDistance);
             if (isPlayerBullet)
             {
                 if (collider.GetComponent<EnemyData>() != null)
                 {
+                    Debug.Log("hit and is player bullet");
                     EnemyData enemyDataScript = collider.GetComponent<EnemyData>();
                     enemyDataScript.OnHit(Damage);
                     Destroy(gameObject);
@@ -97,6 +100,7 @@ public class Bullet : MonoBehaviour
             {
                 if (collider.GetComponent<PlayerData>() != null)
                 {
+                    Debug.Log("hit and is enemy bullet");
                     HealthManager healthManager = collider.GetComponent<HealthManager>();
                     healthManager.OnHit(Damage);
                     Destroy(gameObject);

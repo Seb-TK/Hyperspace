@@ -7,23 +7,17 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject pauseTitle;
     private GameObject pauseObjInstance;
     public bool isPaused;
-    private Action OnGamePaused;
-    private Action OnGameUnpaused;
+    public static Action OnGameUnpaused;
     void Awake()
     {
         isPaused = false;
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
     }
-    void OnEnable()
+
+    public void ResetStatics()
     {
-        OnGamePaused += PauseGame;
-        OnGameUnpaused += UnpauseGame;
-    }
-    void OnDisable()
-    {
-        OnGamePaused -= PauseGame;
-        OnGameUnpaused -= UnpauseGame;
+        OnGameUnpaused = null;
     }
     void Update()
     {
@@ -31,26 +25,28 @@ public class PauseManager : MonoBehaviour
         {
             if (isPaused)
             {
-                isPaused = false;
-                OnGameUnpaused?.Invoke();
+                UnpauseGame();
             }
             else
             {
-                isPaused = true;
-                OnGamePaused?.Invoke();
+                PauseGame();
             }
             
         }
     }
 
-    void PauseGame()
+    public void PauseGame()
     {
+        isPaused = true;
         Time.timeScale = 0f;
         pauseMenu.SetActive(true);
-        pauseObjInstance = Instantiate(pauseTitle, new Vector3(0,100,0), Quaternion.identity, pauseMenu.transform);
+        pauseObjInstance = Instantiate(pauseTitle, pauseMenu.transform);
     }
-    void UnpauseGame()
+
+    public void UnpauseGame()
     {
+        OnGameUnpaused?.Invoke();
+        isPaused = false;
         Time.timeScale = 1f;
         pauseMenu.SetActive(false);
     }

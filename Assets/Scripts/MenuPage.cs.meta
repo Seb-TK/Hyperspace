@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: c7ac7907196234e2798f17f0c8e60d32
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - parentPage: {instanceID: 0}
+  - backButton: {fileID: 7236237914247186752, guid: d97a0ed3d67064cd9bca26487444c8eb, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

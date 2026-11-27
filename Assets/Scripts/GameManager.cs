@@ -14,15 +14,21 @@ public class GameManager : MonoBehaviour
 
     private void ResetStatics()
     {
-        Card.ResetStatics();
         EnemyManager enemyManager = FindAnyObjectByType<EnemyManager>();
-        enemyManager.ResetStatics();
         UpgradeManager upgradeManager = FindAnyObjectByType<UpgradeManager>();
+        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
+        PauseManager pauseManager = FindAnyObjectByType<PauseManager>();
+
+        Card.ResetStatics();
+        enemyManager.ResetStatics();
         upgradeManager.ResetStatics();
+        playerStats.ResetStatics();
+        pauseManager.ResetStatics();
     }
 
     public void OnPlayerDeath()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

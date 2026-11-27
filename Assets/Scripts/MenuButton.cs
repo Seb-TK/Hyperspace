@@ -4,16 +4,29 @@ using UnityEngine.UI;
 public class MenuButton : MonoBehaviour
 {
     [SerializeField] private GameObject resultingPage;
-    public MenuPage parentPage;
+    private MenuPage parentPage;
 
     void Awake()
     {
         GetComponent<Button>().onClick.AddListener(ButtonClicked);
+        parentPage = transform.parent.GetComponent<MenuPage>();
     }
 
     private void ButtonClicked()
     {
-        Instantiate(resultingPage, new Vector2(0,100), Quaternion.identity);
+        Instantiate(resultingPage, parentPage.transform.parent);
         parentPage.ButtonClicked();
+    }
+
+    private void DestroyThis(){Destroy(gameObject);}
+
+    void OnEnable()
+    {
+        PauseManager.OnGameUnpaused += DestroyThis;
+    }
+
+    void OnDisable()
+    {
+        PauseManager.OnGameUnpaused -= DestroyThis;
     }
 }

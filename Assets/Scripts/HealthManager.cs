@@ -64,7 +64,7 @@ public class HealthManager : MonoBehaviour
         }
     }
 
-    private void Die()
+    public void Die()
     {
         gameManager.OnPlayerDeath();
     }

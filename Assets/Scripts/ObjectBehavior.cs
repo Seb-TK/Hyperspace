@@ -37,6 +37,12 @@ public class ObjectBehavior : MonoBehaviour
         displayObjectOnPlane();
     }
 
+    void Update()
+    {
+        ObjectCrossSectionRenderer objCrossSecRenderer = FindAnyObjectByType<ObjectCrossSectionRenderer>();
+        objCrossSecRenderer.intersectingGameObjects.Add(gameObject);
+    }
+
     void displayObjectOnPlane()
     {
         Vector3 worldPlaneNormal = worldPlaneGameObject.transform.forward;

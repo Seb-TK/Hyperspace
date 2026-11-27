@@ -58,7 +58,6 @@ MonoBehaviour:
   isPlayerBullet: 1
   rangeRandom: 0
   doesDieOnEdge: 0
-  bulletSpeedRandom: 1.5
 --- !u!65 &8603934023980988684
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -12,5 +12,6 @@ public class ResetCharacterButton : MonoBehaviour
     public void OnResetCharacterButtonPressed()
     {
         healthManager.Health = 0;
+        healthManager.Die();
     }
 }
