@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: EnemyHitSound
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectScriptableObject
   AudioClips:
-  - {fileID: 8300000, guid: 3992ef4e16c3f446f8a03736f1c21a1b, type: 3}
-  ChosenAudioClip: 0
+  - {fileID: 8300000, guid: 6a0a4cf6123a34a3ba142d1c587bea24, type: 3}
+  ChoiceIsRandom: 0
   VolumeMultipliers:
   - 1
   PitchMultipliers:

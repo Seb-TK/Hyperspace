@@ -27,6 +27,7 @@ public class PlayerShooting : MonoBehaviour
     private PlayerData playerData;
     private PauseManager pauseManager;
     private SoundManager soundManager;
+    private int isAutoFiring = -1;
     [SerializeField] private float lockOnRange;
     [SerializeField] private float lockOnRangeZ;
     [SerializeField] private bool hasToggleInput;
@@ -55,21 +56,26 @@ public class PlayerShooting : MonoBehaviour
         {
             if (!UpgradeManager.isWaitingForUpgradeChoice)
             {
-                    if (Input.GetMouseButtonDown(0))
+                    if (Input.GetMouseButtonDown(0) | Input.GetKeyDown(KeyCode.E))
                 {
                     for(int i = 0; i < playerData.equippedWeapons.Count; i++)
                     {
                         playerData.equippedWeapons[i].ResetTimer();
                     }
                 }
-                if (Input.GetMouseButton(0))
+                if (Input.GetMouseButton(0) | isAutoFiring == 1)
                 {
                     FireGuns();
                 }
             }
         }
-        
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            isAutoFiring *= -1;
+        }
     }
+
+
 
     void MouseLook()
     {

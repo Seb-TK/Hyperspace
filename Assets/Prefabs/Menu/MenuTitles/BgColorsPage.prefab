@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4972166115477861277}
   - component: {fileID: 848800431652582451}
   m_Layer: 5
-  m_Name: BgColorsTitle
+  m_Name: BgColorsPage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

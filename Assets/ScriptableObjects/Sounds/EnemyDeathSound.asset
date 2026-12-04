@@ -15,10 +15,13 @@ MonoBehaviour:
   AudioClips:
   - {fileID: 8300000, guid: 8ff6df4174df84cfea004c825015e4bc, type: 3}
   - {fileID: 8300000, guid: 1b3121fd56fc64aca88caaac56aad613, type: 3}
+  - {fileID: 8300000, guid: 1fd3d952b94e147498c0605a68715700, type: 3}
   ChoiceIsRandom: 0
   VolumeMultipliers:
   - 1
   - 1
+  - 1
   PitchMultipliers:
+  - 1
   - 1
   - 1

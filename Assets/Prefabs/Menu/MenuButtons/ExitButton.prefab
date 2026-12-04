@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 4395468160065448214}
   - component: {fileID: 5237322346100715084}
   - component: {fileID: 2272599458435799764}
-  - component: {fileID: 6275983002240869460}
+  - component: {fileID: 2675277989635770592}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -258,20 +258,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5237322346100715084}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6275983002240869460}
-        m_TargetAssemblyTypeName: ExitButton, Assembly-CSharp
-        m_MethodName: OnExitPress
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &6275983002240869460
+      m_Calls: []
+--- !u!114 &2675277989635770592
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -280,6 +268,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7236237914247186752}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1d019d00161048d4af2793d0f136cf0, type: 3}
+  m_Script: {fileID: 11500000, guid: 5fbd230fc050a4f25aa3dca6ca5bb7f8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  resultingPage: {fileID: 1605173992619381748, guid: e47e2df574f1249e1bc0cf97e0042b2d, type: 3}

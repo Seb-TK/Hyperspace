@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 142908990020868871}
   - component: {fileID: 7517303762752572848}
   m_Layer: 5
-  m_Name: PauseTitle
+  m_Name: ExitPage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Paused
+  m_text: Exit to Menu?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -93,7 +93,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
+  m_fontSize: 32.65
   m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -151,8 +151,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPage
   Buttons:
-  - {fileID: 5984790856714273379, guid: de104efb925a94414a2305a5c3fb28a0, type: 3}
-  - {fileID: 1298993921606493897, guid: dddab51628a2941db86ce6f4daa92622, type: 3}
-  parentPage: {fileID: 0}
-  backButton: {fileID: 7236237914247186752, guid: 9b21770db3102473b981677d1b3794e3, type: 3}
-  isPausePage: 0
+  - {fileID: 7236237914247186752, guid: 5af565d2228a44c3f95598e02225deb5, type: 3}
+  parentPage: {fileID: 1605173992619381748, guid: 75b6c68bf889e4bbc98ffe2337cc8415, type: 3}
+  backButton: {fileID: 7236237914247186752, guid: 190586987beac486393a71dcceb387ab, type: 3}
