@@ -118,7 +118,6 @@ public class EdgeWrapping : MonoBehaviour
         newPos.x -= boundWidthPos;
         newPos.y -= boundHeightPos;
         newPos.z -= dimensionRange;
-
         transform.position = newPos;
     }
 

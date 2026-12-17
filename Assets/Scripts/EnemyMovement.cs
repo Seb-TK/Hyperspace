@@ -38,9 +38,9 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float VelocityDecayRateZ;
     [SerializeField] private float hoverDistanceBuffer;
     [SerializeField] private float movementRandMultiplierInputZ;
+    [SerializeField] private float maxVelocity;
     private float movementRandMultiplierZ;
     private float chargeSpeedDecayMultiplier;
-    private float maxVelocity;
     public float maxVelocityZ;
     private float rotationalVelocity;
     private float rotationalVelocityDecay;
@@ -50,8 +50,9 @@ public class EnemyMovement : MonoBehaviour
     public float currentChargeTimer;
     float driftOffset;
     public float timeLastMovedFromClosestEnemy;
-    [SerializeField ]float moveFromCloseEnemyRate;
-    [SerializeField ]float moveFromCloseEnemyAmount;
+    [SerializeField ] float moveFromCloseEnemyRate;
+    [SerializeField ] float moveFromCloseEnemyAmount;
+    [SerializeField ] float maxVelocityMultiplier;
     
     void Awake()
     {
@@ -89,6 +90,7 @@ public class EnemyMovement : MonoBehaviour
         AiType = data.aiType;
         PointAtPlayer();
         RunStartFunctions();
+        maxVelocity *= maxVelocityMultiplier;
     }
     
     private void RunStartFunctions()

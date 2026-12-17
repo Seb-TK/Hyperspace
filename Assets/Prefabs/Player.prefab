@@ -164,11 +164,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb23ae1b3bc5c4927b81f5806d52defa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  MovementSpeed: 5
+  MovementSpeed: 1.2
   dashCooldown: 0.5
-  dashDistance: 1
+  dashDistance: 0.3
   screenWidth: 0.98
   screenHeight: 0.97
+  VelocityDecayRate: 0.9
+  maxVelocity: 5
 --- !u!114 &2258154153315996769
 MonoBehaviour:
   m_ObjectHideFlags: 0

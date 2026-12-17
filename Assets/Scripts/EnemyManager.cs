@@ -31,11 +31,11 @@ public class EnemyManager : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(SpawnLoop());
+        // StartCoroutine(SpawnLoop());
 
         //test functions (disable together)
-        // currentEnemyList = enemyDataList;
-        // SpawnEnemy(ChosenEnemy, new Vector3(1,3,0));
+        currentEnemyList = enemyDataList;
+        SpawnEnemy(ChosenEnemy, new Vector3(1,3,0));
     }
 
     IEnumerator SpawnLoop()

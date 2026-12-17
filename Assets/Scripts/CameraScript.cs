@@ -21,7 +21,7 @@ public class CameraScript : MonoBehaviour
     {
         playerPos = player.transform.position;
         setCameraPos(playerPos.x,playerPos.y, transform.position.z);
-        // lerpToPlayer();
+        //lerpToPlayer();
     }
 
     void playerTeleported()
