@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ObjectBehavior : MonoBehaviour
@@ -10,75 +11,103 @@ public class ObjectBehavior : MonoBehaviour
     public float sizeChangeMultiplier;
     public float sizeChangeOffset;
     private GameObject worldPlaneGameObject;
+    private Transform worldPlanePos;
+    private ObjectCrossSectionRenderer crossSectionRenderer;
     private GameObject visualMesh;
+    private Bounds bounds;
     public static float CollisionDistance;
+    private Mesh mesh;
+    private Vector3[] vertices;
+    private int[] triangles;
     void Awake()
     {
         CollisionDistance = 0.17f;
     }
     void Start()
     {
-        gameManager = FindAnyObjectByType<GameManager>().gameObject;
-        worldPlaneGameObject = gameManager.GetComponent<GameManager>().worldPlane;
-        visualMesh = transform.GetChild(0).gameObject;
-
-        objectHitBoxWidth = 5;
-        BoxCollider collider = GetComponent<BoxCollider>();
-        collider.size = new Vector3(
-            collider.size.x,
-            collider.size.y,
-            objectHitBoxWidth
-        );
-        displayObjectOnPlane();
+        worldPlanePos = FindAnyObjectByType<WorldPlane>().GameObject().transform;
+        bounds = GetComponent<Collider>().bounds;
+        mesh = GetComponent<MeshFilter>().sharedMesh;
     }
-
-    void LateUpdate()
-    {
-        displayObjectOnPlane();
-    }
-
     void Update()
     {
-        ObjectCrossSectionRenderer objCrossSecRenderer = FindAnyObjectByType<ObjectCrossSectionRenderer>();
-        objCrossSecRenderer.intersectingGameObjects.Add(gameObject);
+        bool isColliding = bounds.min.z <= worldPlanePos.position.z && bounds.max.z >= worldPlanePos.position.z;
+        if (isColliding)
+        {
+            vertices = mesh.vertices;
+            triangles = mesh.triangles;
+        }
     }
 
-    void displayObjectOnPlane()
+    public class MeshObject
     {
-        Vector3 worldPlaneNormal = worldPlaneGameObject.transform.forward;
-        Plane worldPlaneObject = new Plane(
-            worldPlaneNormal,
-            worldPlaneGameObject.transform.position
-        );
         
-        float distanceToPlane = worldPlaneObject.GetDistanceToPoint(transform.position);
-        distanceToPlane = Mathf.Abs(distanceToPlane);
-        
-        Vector3 visualMeshScale = visualMesh.transform.localScale;
-
-        if(distanceToPlane != 0)
-        {
-            visualMeshScale =  Vector3.one / (distanceToPlane + 1);
-            visualMeshScale *= sizeChangeMultiplier;
-            visualMeshScale += Vector3.one * sizeChangeOffset;
-        }
-        else
-        {
-            visualMeshScale =  Vector3.one;
-            visualMeshScale *= sizeChangeMultiplier;
-            visualMeshScale += Vector3.one * sizeChangeOffset;
-        }
-
-        visualMesh.transform.position = transform.position;
-        visualMeshScale = new Vector3(
-            visualMeshScale.x,
-            visualMeshScale.y,
-            1
-        );
-        if(visualMeshScale.x <= 0)
-        {
-            visualMeshScale = Vector3.zero;
-        }
-        visualMesh.transform.localScale = visualMeshScale;
     }
+
+
+    // void Start()
+    // {
+    //     gameManager = FindAnyObjectByType<GameManager>().gameObject;
+    //     worldPlaneGameObject = gameManager.GetComponent<GameManager>().worldPlane;
+    //     visualMesh = transform.GetChild(0).gameObject;
+
+    //     objectHitBoxWidth = 5;
+    //     BoxCollider collider = GetComponent<BoxCollider>();
+    //     collider.size = new Vector3(
+    //         collider.size.x,
+    //         collider.size.y,
+    //         objectHitBoxWidth
+    //     );
+    //     displayObjectOnPlane();
+    // }
+
+    // void LateUpdate()
+    // {
+    //     displayObjectOnPlane();
+    // }
+
+    // void Update()
+    // {
+    //     ObjectCrossSectionRenderer objCrossSecRenderer = FindAnyObjectByType<ObjectCrossSectionRenderer>();
+    //     objCrossSecRenderer.intersectingGameObjects.Add(gameObject);
+    // }
+
+    // void displayObjectOnPlane()
+    // {
+    //     Vector3 worldPlaneNormal = worldPlaneGameObject.transform.forward;
+    //     Plane worldPlaneObject = new Plane(
+    //         worldPlaneNormal,
+    //         worldPlaneGameObject.transform.position
+    //     );
+
+    //     float distanceToPlane = worldPlaneObject.GetDistanceToPoint(transform.position);
+    //     distanceToPlane = Mathf.Abs(distanceToPlane);
+
+    //     Vector3 visualMeshScale = visualMesh.transform.localScale;
+
+    //     if(distanceToPlane != 0)
+    //     {
+    //         visualMeshScale =  Vector3.one / (distanceToPlane + 1);
+    //         visualMeshScale *= sizeChangeMultiplier;
+    //         visualMeshScale += Vector3.one * sizeChangeOffset;
+    //     }
+    //     else
+    //     {
+    //         visualMeshScale =  Vector3.one;
+    //         visualMeshScale *= sizeChangeMultiplier;
+    //         visualMeshScale += Vector3.one * sizeChangeOffset;
+    //     }
+
+    //     visualMesh.transform.position = transform.position;
+    //     visualMeshScale = new Vector3(
+    //         visualMeshScale.x,
+    //         visualMeshScale.y,
+    //         1
+    //     );
+    //     if(visualMeshScale.x <= 0)
+    //     {
+    //         visualMeshScale = Vector3.zero;
+    //     }
+    //     visualMesh.transform.localScale = visualMeshScale;
+    // }
 }
