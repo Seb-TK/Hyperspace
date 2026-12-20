@@ -30,7 +30,6 @@ public class PlayerMovement : MonoBehaviour
         {
             transform.position += Velocity;
         }
-        Debug.Log(Velocity.magnitude);
         Velocity *= VelocityDecayRate;
         Vector3 newPos = transform.position;
         newPos.z = worldPlane.transform.position.z;

@@ -34,8 +34,8 @@ public class EnemyManager : MonoBehaviour
         // StartCoroutine(SpawnLoop());
 
         //test functions (disable together)
-        currentEnemyList = enemyDataList;
-        SpawnEnemy(ChosenEnemy, new Vector3(1,3,0));
+        // currentEnemyList = enemyDataList;
+        // SpawnEnemy(ChosenEnemy, new Vector3(1,3,0));
     }
 
     IEnumerator SpawnLoop()

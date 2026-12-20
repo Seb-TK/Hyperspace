@@ -29,7 +29,12 @@ public class ObjectCrossSectionRenderer : MonoBehaviour
                     float isCrossing = isNegPointA * isNegPointB;
                     if (isCrossing > 0)
                     {
-                        
+                        float intersectZ = Mathf.InverseLerp(pointA.z,pointB.z,dimensionLocation);
+                        Vector3 intersectPoint = Vector3.Lerp(pointA,pointB,intersectZ);
+                        Gizmos.color = Color.white;
+                        Debug.Log("drawing");
+                        Gizmos.DrawSphere(intersectPoint,0.1f);
+                        Gizmos.DrawSphere(Vector3.zero,0.1f);
                     }
                 }
             }

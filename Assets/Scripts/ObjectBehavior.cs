@@ -1,3 +1,4 @@
+using System;
 using System.Security.Cryptography;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -30,18 +31,31 @@ public class ObjectBehavior : MonoBehaviour
         worldPlanePos = FindAnyObjectByType<WorldPlane>().GameObject().transform;
         bounds = GetComponent<Collider>().bounds;
         mesh = GetComponent<MeshFilter>().sharedMesh;
+        crossSectionRenderer = GetComponent<ObjectCrossSectionRenderer>();
     }
-    void Update()
+
+    void OnTriggerEnter(Collider collider)
     {
-        previousIsColliding = isColliding;
-        isColliding = bounds.min.z <= worldPlanePos.position.z && bounds.max.z >= worldPlanePos.position.z;
-        if (!previousIsColliding && isColliding)
+        try
         {
+            collider.gameObject.GetComponent<WorldPlane>();
+            Debug.Log(gameObject);
             crossSectionRenderer.intersectingGOs.Add(gameObject);
-        } else if(previousIsColliding && !isColliding)
+            Debug.Log("enter");
+        } 
+        catch(Exception e){ Debug.Log(e);}
+    }
+
+    void OnTriggerExit(Collider collider)
+    {
+        try
         {
+            collider.gameObject.GetComponent<WorldPlane>();
             crossSectionRenderer.intersectingGOs.Remove(gameObject);
-        }
+            Debug.Log("exit");
+        } 
+        catch(System.Exception){}
+        
     }
 
 
