@@ -17,8 +17,10 @@ public class ObjectBehavior : MonoBehaviour
     private Bounds bounds;
     public static float CollisionDistance;
     private Mesh mesh;
-    private Vector3[] vertices;
-    private int[] triangles;
+    public Vector3[] vertices;
+    public int[] triangles;
+    private bool previousIsColliding;
+    private bool isColliding;
     void Awake()
     {
         CollisionDistance = 0.17f;
@@ -31,18 +33,22 @@ public class ObjectBehavior : MonoBehaviour
     }
     void Update()
     {
-        bool isColliding = bounds.min.z <= worldPlanePos.position.z && bounds.max.z >= worldPlanePos.position.z;
-        if (isColliding)
+        previousIsColliding = isColliding;
+        isColliding = bounds.min.z <= worldPlanePos.position.z && bounds.max.z >= worldPlanePos.position.z;
+        if (!previousIsColliding && isColliding)
         {
-            vertices = mesh.vertices;
-            triangles = mesh.triangles;
+            crossSectionRenderer.intersectingGOs.Add(gameObject);
+        } else if(previousIsColliding && !isColliding)
+        {
+            crossSectionRenderer.intersectingGOs.Remove(gameObject);
         }
     }
 
-    public class MeshObject
-    {
-        
-    }
+
+
+
+
+
 
 
     // void Start()
