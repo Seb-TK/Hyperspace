@@ -15,11 +15,7 @@ public class ObjectBehavior : MonoBehaviour
     private Transform worldPlanePos;
     private ObjectCrossSectionRenderer crossSectionRenderer;
     private GameObject visualMesh;
-    private Bounds bounds;
     public static float CollisionDistance;
-    private Mesh mesh;
-    public Vector3[] vertices;
-    public int[] triangles;
     private bool previousIsColliding;
     private bool isColliding;
     void Awake()
@@ -28,10 +24,8 @@ public class ObjectBehavior : MonoBehaviour
     }
     void Start()
     {
-        worldPlanePos = FindAnyObjectByType<WorldPlane>().GameObject().transform;
-        bounds = GetComponent<Collider>().bounds;
-        mesh = GetComponent<MeshFilter>().sharedMesh;
         crossSectionRenderer = FindAnyObjectByType<ObjectCrossSectionRenderer>();
+        worldPlanePos = FindAnyObjectByType<WorldPlane>().gameObject.transform;
     }
 
     void OnTriggerEnter(Collider collider)
