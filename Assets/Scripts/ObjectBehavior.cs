@@ -31,17 +31,18 @@ public class ObjectBehavior : MonoBehaviour
         worldPlanePos = FindAnyObjectByType<WorldPlane>().GameObject().transform;
         bounds = GetComponent<Collider>().bounds;
         mesh = GetComponent<MeshFilter>().sharedMesh;
-        crossSectionRenderer = GetComponent<ObjectCrossSectionRenderer>();
+        crossSectionRenderer = FindAnyObjectByType<ObjectCrossSectionRenderer>();
     }
 
     void OnTriggerEnter(Collider collider)
     {
+        collider.gameObject.GetComponent<WorldPlane>();
+        Debug.Log(gameObject);
+        crossSectionRenderer.intersectingGOs.Add(gameObject);
+        Debug.Log("enter");
         try
         {
-            collider.gameObject.GetComponent<WorldPlane>();
-            Debug.Log(gameObject);
-            crossSectionRenderer.intersectingGOs.Add(gameObject);
-            Debug.Log("enter");
+            
         } 
         catch(Exception e){ Debug.Log(e);}
     }
